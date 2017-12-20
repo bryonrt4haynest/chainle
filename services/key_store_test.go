@@ -12,7 +12,7 @@ const passphrase = "p@ssword"
 
 func TestCreateEthereumAccount(t *testing.T) {
 	t.Parallel()
-	store := cltest.Store()
+	store := cltest.NewStore()
 	defer store.Close()
 
 	_, err := store.KeyStore.NewAccount(passphrase)
@@ -24,13 +24,11 @@ func TestCreateEthereumAccount(t *testing.T) {
 
 func TestUnlockKey(t *testing.T) {
 	t.Parallel()
-	store := cltest.Store()
+	store := cltest.NewStore()
 	defer store.Close()
 
-	account, err := store.KeyStore.NewAccount(passphrase)
-	assert.Nil(t, err)
+	store.KeyStore.NewAccount(passphrase)
 
-	assert.NotNil(t, store.KeyStore.Unlock(account, "wrong phrase"))
-	err = store.KeyStore.Unlock(account, passphrase)
-	assert.Nil(t, err)
+	assert.NotNil(t, store.KeyStore.Unlock("wrong phrase"))
+	assert.Nil(t, store.KeyStore.Unlock(passphrase))
 }

@@ -5,4 +5,3 @@ var LinkToken = artifacts.require("./LinkToken.sol");
 module.exports = function(deployer) {
   deployer.deploy(Consumer, LinkToken.address, Oracle.address);
 };
-

@@ -13,7 +13,6 @@ import {
   oracleNode,
   requestDataBytes,
   requestDataFrom,
-  stranger,
   toHex,
   increaseTime5Minutes
 } from './support/helpers'
@@ -27,7 +26,7 @@ contract('BasicConsumer', () => {
   beforeEach(async () => {
     link = await deploy('LinkToken.sol')
     oc = await deploy('Oracle.sol', link.address)
-    await oc.transferOwnership(oracleNode, {from: defaultAccount})
+    await oc.transferOwnership(oracleNode, { from: defaultAccount })
     cc = await deploy(sourcePath, link.address, oc.address, toHex(specId))
   })
 

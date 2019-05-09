@@ -2,9 +2,22 @@ export interface IState {
   items?: IJobRun[]
 }
 
+export interface IMeta {
+  count: number
+}
+
+export interface INormalizedEndpoint {
+  data: any[]
+  meta: IMeta
+}
+
+export interface INormalizedMeta {
+  jobRuns: INormalizedEndpoint
+}
+
 export interface INormalizedData {
-  entities: any
-  result: any
+  jobRuns: any
+  meta: INormalizedMeta
 }
 
 export type JobRunsAction =
@@ -21,9 +34,9 @@ export default (state: IState = INITIAL_STATE, action: JobRunsAction) => {
     case '@@INIT':
       return INITIAL_STATE
     case 'UPSERT_JOB_RUNS':
-      return { items: action.data.entities.jobRuns }
+      return { items: action.data.jobRuns }
     case 'UPSERT_JOB_RUN':
-      return { items: action.data.entities.jobRuns }
+      return { items: action.data.jobRuns }
     default:
       return state
   }

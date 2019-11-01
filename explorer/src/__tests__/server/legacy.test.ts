@@ -5,36 +5,13 @@ import { getDb } from '../../database'
 import { ChainlinkNode, createChainlinkNode } from '../../entity/ChainlinkNode'
 import { JobRun } from '../../entity/JobRun'
 import { TaskRun } from '../../entity/TaskRun'
-import { DEFAULT_TEST_PORT, start, stop } from '../../support/server'
+import { start, stop } from '../../support/server'
 import ethtxFixture from '../fixtures/JobRun.ethtx.fixture.json'
 import createFixture from '../fixtures/JobRun.fixture.json'
 import updateFixture from '../fixtures/JobRunUpdate.fixture.json'
 import { clearDb } from '../testdatabase'
-import { ACCESS_KEY_HEADER, SECRET_HEADER } from '../../utils/constants'
 import { JobRunRepository } from '../../repositories/JobRunRepository'
-
-const ENDPOINT = `ws://localhost:${DEFAULT_TEST_PORT}`
-
-const newChainlinkNode = (
-  url: string,
-  accessKey: string,
-  secret: string,
-): Promise<WebSocket> => {
-  const ws = new WebSocket(ENDPOINT, {
-    headers: {
-      [ACCESS_KEY_HEADER]: accessKey,
-      [SECRET_HEADER]: secret,
-    },
-  })
-
-  return new Promise((resolve: (arg0: WebSocket) => void, reject) => {
-    ws.on('error', (error: Error) => {
-      reject(error)
-    })
-
-    ws.on('open', () => resolve(ws))
-  })
-}
+import { ENDPOINT, newChainlinkNode } from '../../support/client'
 
 describe('realtime', () => {
   let server: Server

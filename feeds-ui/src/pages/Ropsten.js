@@ -10,11 +10,7 @@ import { OracleTable } from 'components/oracleTable'
 
 const NetworkPage = ({ initContract, clearState, options }) => {
   useEffect(() => {
-    async function init() {
-      await initContract(options).catch(() => {})
-    }
-
-    init()
+    initContract(options).catch(() => {})
     return () => {
       clearState()
     }

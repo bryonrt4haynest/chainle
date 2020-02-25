@@ -10,7 +10,7 @@ import "./Whitelisted.sol";
  * CurrentAnwerInterface but delegates where it reads from to the owner, who is
  * trusted to update it.
  */
-contract AggregatorProxy is AggregatorInterface, Owned, Whitelisted {
+contract AggregatorProxy is AggregatorInterface, Owned {
 
   AggregatorInterface public aggregator;
 
@@ -24,11 +24,11 @@ contract AggregatorProxy is AggregatorInterface, Owned, Whitelisted {
   function latestAnswer()
     external
     view
+    virtual
     override
-    isWhitelisted()
     returns (int256)
   {
-    return aggregator.latestAnswer();
+    return _latestAnswer();
   }
 
   /**
@@ -37,11 +37,11 @@ contract AggregatorProxy is AggregatorInterface, Owned, Whitelisted {
   function latestTimestamp()
     external
     view
+    virtual
     override
-    isWhitelisted()
     returns (uint256)
   {
-    return aggregator.latestTimestamp();
+    return _latestTimestamp();
   }
 
   /**
@@ -51,11 +51,11 @@ contract AggregatorProxy is AggregatorInterface, Owned, Whitelisted {
   function getAnswer(uint256 _roundId)
     external
     view
+    virtual
     override
-    isWhitelisted()
     returns (int256)
   {
-    return aggregator.getAnswer(_roundId);
+    return _getAnswer(_roundId);
   }
 
   /**
@@ -65,11 +65,11 @@ contract AggregatorProxy is AggregatorInterface, Owned, Whitelisted {
   function getTimestamp(uint256 _roundId)
     external
     view
+    virtual
     override
-    isWhitelisted()
     returns (uint256)
   {
-    return aggregator.getTimestamp(_roundId);
+    return _getTimestamp(_roundId);
   }
 
   /**
@@ -78,11 +78,11 @@ contract AggregatorProxy is AggregatorInterface, Owned, Whitelisted {
   function latestRound()
     external
     view
+    virtual
     override
-    isWhitelisted()
     returns (uint256)
   {
-    return aggregator.latestRound();
+    return _latestRound();
   }
 
   /**
@@ -107,4 +107,47 @@ contract AggregatorProxy is AggregatorInterface, Owned, Whitelisted {
     selfdestruct(owner);
   }
 
+  /*
+   * Internal
+   */
+
+  function _latestAnswer()
+    internal
+    view
+    returns (int256)
+  {
+    return aggregator.latestAnswer();
+  }
+
+  function _latestTimestamp()
+    internal
+    view
+    returns (uint256)
+  {
+    return aggregator.latestTimestamp();
+  }
+
+  function _getAnswer(uint256 _roundId)
+    internal
+    view
+    returns (int256)
+  {
+    return aggregator.getAnswer(_roundId);
+  }
+
+  function _getTimestamp(uint256 _roundId)
+    internal
+    view
+    returns (uint256)
+  {
+    return aggregator.getTimestamp(_roundId);
+  }
+
+  function _latestRound()
+    internal
+    view
+    returns (uint256)
+  {
+    return aggregator.latestRound();
+  }
 }

@@ -32,10 +32,9 @@ describe('components/listing/GridItem', () => {
         <GridItem
           feed={feed}
           answer={'10.1'}
-          enableHealth={false}
-          compareOffchain={false}
           fetchLatestData={jest.fn()}
           fetchHealthStatus={jest.fn()}
+          enableDetails={false}
         />
       </AllTheProviders>,
     )

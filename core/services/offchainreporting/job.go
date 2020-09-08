@@ -1,16 +1,18 @@
 package offchainreporting
 
 import (
-	"encoding/json"
+
 	// "math/big"
 	"time"
 
 	"github.com/ethereum/go-ethereum/common"
+	"github.com/pkg/errors"
 	// "github.com/pkg/errors"
-	"github.com/BurntSushi/toml"
 
 	// "github.com/smartcontractkit/chainlink/core/services/eth"
-	"github.com/smartcontractkit/chainlink/core/services/job"
+
+	"github.com/smartcontractkit/chainlink/core/services/eth"
+	"github.com/smartcontractkit/chainlink/core/services/pipeline"
 	"github.com/smartcontractkit/chainlink/core/store/models"
 	// "github.com/smartcontractkit/chainlink/core/utils"
 	// "github.com/smartcontractkit/offchain-reporting-design/prototype/gethwrappers/ulairi"
@@ -19,37 +21,38 @@ import (
 	ocrtypes "github.com/smartcontractkit/offchain-reporting-design/prototype/offchainreporting/types"
 )
 
-const JobType job.JobType = "offchainreporting"
+const PipelineType pipeline.Type = "offchainreporting"
 
-type JobSpec struct {
+type OracleSpec struct {
 	JID                *models.ID         `toml:"jobID"              gorm:"not null;column:job_id"`
 	ContractAddress    common.Address     `toml:"contractAddress"    gorm:"not null"`
-	P2PNodeID          string             `toml:"p2pNodeID"          gorm:"not null"`
-	P2PBootstrapNodes  []P2PBootstrapNode `toml:"p2pBootstrapNodes"  gorm:"not null;type:jsonb"`
+	P2PPeerID          string             `toml:"p2pPeerID"          gorm:"not null"`
+	P2PBootstrapPeers  []P2PBootstrapPeer `toml:"p2pBootstrapPeers"  gorm:"not null;type:jsonb"`
 	KeyBundle          string             `toml:"keyBundle"          gorm:"not null"`
 	MonitoringEndpoint string             `toml:"monitoringEndpoint" gorm:"not null"`
-	NodeAddress        common.Address     `toml:"nodeAddress"        gorm:"not null"`
+	TransmitterAddress common.Address     `toml:"transmitterAddress"        gorm:"not null"`
 	ObservationTimeout time.Duration      `toml:"observationTimeout" gorm:"not null"`
-	ObservationSource  job.TaskDAG        `toml:"observationSource"  gorm:"-"`
-	LogLevel           ocrtypes.LogLevel  `toml:"logLevel,omitempty"`
+	// XXX: Isn't this represented effectively by the pipeline spec?
+	ObservationSource pipeline.TaskDAG  `toml:"observationSource"  gorm:"-"`
+	LogLevel          ocrtypes.LogLevel `toml:"logLevel,omitempty"`
 }
 
-// JobSpec conforms to the job.JobSpec interface
-var _ job.JobSpec = JobSpec{}
+// PipelineSpec conforms to the pipeline.Spec interface
+var _ pipeline.Spec = JobSpec{}
 
 func (spec JobSpec) JobID() *models.ID {
 	return spec.UUID
 }
 
-func (spec JobSpec) JobType() job.JobType {
-	return JobType
+func (spec JobSpec) Type() pipeline.Type {
+	return PipelineType
 }
 
 func (spec JobSpec) Tasks() []Task {
 	return spec.ObservationSource.Tasks()
 }
 
-type P2PBootstrapNode struct {
+type P2PBootstrapPeer struct {
 	PeerID    string `toml:"peerID"`
 	Multiaddr string `toml:"multiAddr"`
 }

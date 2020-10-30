@@ -98,7 +98,7 @@ export const OcrKeys = withStyles(styles)(
           <CardHeader
             action={
               <Button
-                data-testid="keys-ocr-create"
+                data-testid="keys-create"
                 variant="secondary"
                 onClick={() => handleCreate()}
               >

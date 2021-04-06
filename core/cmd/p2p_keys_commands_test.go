@@ -20,7 +20,6 @@ func TestClient_ListP2PKeys(t *testing.T) {
 	t.Parallel()
 
 	app := startNewApplication(t)
-
 	app.Store.OCRKeyStore.Unlock(cltest.Password)
 
 	key, err := p2pkey.CreateKey()

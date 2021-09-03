@@ -87,10 +87,9 @@ contract ConcreteChainlinkClient is ChainlinkClient {
 
   function fulfillRequest(bytes32 _requestId, bytes32)
     public
-    recordChainlinkFulfillment(_requestId)
-  {} // solhint-disable-line no-empty-blocks
-
-
+  {
+    validateChainlinkCallback(_requestId);
+  }
 
   function publicLINK(
     uint256 _amount

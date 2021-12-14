@@ -3,7 +3,7 @@
 package mocks
 
 import (
-	health "github.com/smartcontractkit/chainlink/core/services/health"
+	services "github.com/smartcontractkit/chainlink/core/services"
 	mock "github.com/stretchr/testify/mock"
 )
 
@@ -73,11 +73,11 @@ func (_m *Checker) IsReady() (bool, map[string]error) {
 }
 
 // Register provides a mock function with given fields: name, service
-func (_m *Checker) Register(name string, service health.Checkable) error {
+func (_m *Checker) Register(name string, service services.Checkable) error {
 	ret := _m.Called(name, service)
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(string, health.Checkable) error); ok {
+	if rf, ok := ret.Get(0).(func(string, services.Checkable) error); ok {
 		r0 = rf(name, service)
 	} else {
 		r0 = ret.Error(0)

@@ -12,6 +12,7 @@ UICSAKeys = false
 DefaultIdleInTxSessionTimeout = '1h0m0s'
 DefaultLockTimeout = '15s'
 DefaultQueryTimeout = '10s'
+LogQueries = false
 MaxIdleConns = 10
 MaxOpenConns = 20
 MigrateOnStartup = true
@@ -42,8 +43,14 @@ SendInterval = '500ms'
 SendTimeout = '10s'
 UseBatchSend = true
 
+[AuditLogger]
+Enabled = false
+ForwardToUrl = ''
+JsonWrapperKey = ''
+Headers = []
+
 [Log]
-DatabaseQueries = false
+Level = 'info'
 JSONConsole = false
 UnixTS = false
 
@@ -118,10 +125,11 @@ TransmitterAddress = ''
 [P2P]
 IncomingMessageBufferSize = 10
 OutgoingMessageBufferSize = 10
+PeerID = ''
 TraceLogging = false
 
 [P2P.V1]
-Enabled = false
+Enabled = true
 AnnounceIP = ''
 AnnouncePort = 0
 BootstrapCheckInterval = '20s'
@@ -131,7 +139,6 @@ DHTLookupInterval = 10
 ListenIP = '0.0.0.0'
 ListenPort = 0
 NewStreamTimeout = '10s'
-PeerID = ''
 PeerstoreWriteInterval = '5m0s'
 
 [P2P.V2]
@@ -174,12 +181,11 @@ MemThreshold = '4.00gb'
 GoroutineThreshold = 5000
 
 [Pyroscope]
-AuthToken = ''
 ServerAddress = ''
 Environment = 'mainnet'
 
 [Sentry]
 Debug = false
 DSN = ''
-Environment = 'prod'
+Environment = ''
 Release = ''

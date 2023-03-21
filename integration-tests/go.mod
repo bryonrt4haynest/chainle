@@ -2,6 +2,9 @@ module github.com/smartcontractkit/chainlink/integration-tests
 
 go 1.20
 
+// Make sure we're working with the latest chainlink libs
+replace github.com/smartcontractkit/chainlink => ../
+
 require (
 	github.com/ava-labs/coreth v0.11.0-rc.4
 	github.com/ethereum/go-ethereum v1.10.26
@@ -358,9 +361,6 @@ replace (
 
 	// Some dependency keeps trying to update this to an unstable version
 	github.com/satori/go.uuid => github.com/satori/go.uuid v1.2.0
-
-	// Make sure we're working with the latest chainlink libs
-	github.com/smartcontractkit/chainlink => ../
 
 	// The Loki - Grafana - Prometheus - Cortex stack is all sorts of wack
 	github.com/weaveworks/common => github.com/weaveworks/common v0.0.0-20200625145055-4b1847531bc9
